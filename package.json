@@ -1,0 +1,23 @@
+{
+  "name": "content-radar",
+  "version": "1.0.0",
+  "description": "Content Radar - Daily business intelligence digest for Telegram",
+  "type": "module",
+  "engines": {
+    "node": "18.x"
+  },
+  "scripts": {
+    "test:scraper": "node scraper.js",
+    "test:digest": "node digest-generator.js",
+    "dev": "vercel dev",
+    "deploy": "vercel deploy --prod"
+  },
+  "dependencies": {
+    "axios": "^1.6.2",
+    "cheerio": "^1.0.0-rc.12",
+    "rss-parser": "^3.13.0"
+  },
+  "devDependencies": {
+    "vercel": "^latest"
+  }
+}

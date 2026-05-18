@@ -1,0 +1,475 @@
+{
+  "metadata": {
+    "version": "1.0",
+    "updated": "2026-05-18",
+    "timezone": "Europe/Rome",
+    "target_audience": "Imprenditore Italia 50 anni | Real Estate + Startup + Investment Opportunities",
+    "cron_schedule": "0 7 * * *",
+    "cron_description": "Every day at 7:00 AM Rome time"
+  },
+  "sources": [
+    {
+      "id": "fallimenti_it",
+      "name": "Fallimenti.it - Aste Giudiziali",
+      "type": "custom_scrape",
+      "url": "https://www.fallimenti.it",
+      "category": "aste-immobili",
+      "priority": 10,
+      "description": "Aste giudiziali immobili in tutta Italia - source primaria per Gialluko"
+    },
+    {
+      "id": "anthropic_blog",
+      "name": "Anthropic Blog",
+      "type": "rss",
+      "url": "https://www.anthropic.com/feed.xml",
+      "category": "ai-blog",
+      "priority": 9,
+      "description": "AI innovations from model creators"
+    },
+    {
+      "id": "openai_blog",
+      "name": "OpenAI Blog",
+      "type": "rss",
+      "url": "https://openai.com/blog/rss.xml",
+      "category": "ai-blog",
+      "priority": 9
+    },
+    {
+      "id": "techcrunch_ai",
+      "name": "TechCrunch - Artificial Intelligence",
+      "type": "rss",
+      "url": "https://feeds.techcrunch.com/feed/search?q=artificial%20intelligence",
+      "category": "startup-news",
+      "priority": 8
+    },
+    {
+      "id": "hacker_news",
+      "name": "Hacker News (RSS)",
+      "type": "rss",
+      "url": "https://news.ycombinator.com/rss",
+      "category": "tech-community",
+      "priority": 8
+    },
+    {
+      "id": "y_combinator",
+      "name": "Y Combinator - Latest Startups",
+      "type": "rss",
+      "url": "https://www.ycombinator.com/feed.xml",
+      "category": "startup-news",
+      "priority": 8
+    },
+    {
+      "id": "producthunt",
+      "name": "Product Hunt - Daily",
+      "type": "rss",
+      "url": "https://www.producthunt.com/feed.rss",
+      "category": "tools-products",
+      "priority": 7
+    },
+    {
+      "id": "the_batch",
+      "name": "The Batch by Andrew Ng",
+      "type": "rss",
+      "url": "https://www.deeplearning.ai/the-batch/",
+      "category": "newsletter-curated",
+      "priority": 8
+    },
+    {
+      "id": "thealgorithm",
+      "name": "The Algorithm (MIT Tech Review)",
+      "type": "rss",
+      "url": "https://www.technologyreview.com/feed/ai/",
+      "category": "research-insights",
+      "priority": 8
+    },
+    {
+      "id": "arxiv_ai",
+      "name": "arXiv - Artificial Intelligence (Daily)",
+      "type": "rss",
+      "url": "https://export.arxiv.org/rss/cs.AI",
+      "category": "research-papers",
+      "priority": 7
+    },
+    {
+      "id": "arxiv_cl",
+      "name": "arXiv - Computation & Language",
+      "type": "rss",
+      "url": "https://export.arxiv.org/rss/cs.CL",
+      "category": "research-papers",
+      "priority": 7
+    },
+    {
+      "id": "reddit_claude",
+      "name": "Reddit - r/ClaudeAI (Top Daily)",
+      "type": "rss",
+      "url": "https://www.reddit.com/r/ClaudeAI/top.rss?t=day",
+      "category": "community",
+      "priority": 7
+    },
+    {
+      "id": "reddit_startup",
+      "name": "Reddit - r/startup (Top Daily)",
+      "type": "rss",
+      "url": "https://www.reddit.com/r/startup/top.rss?t=day",
+      "category": "community",
+      "priority": 7
+    },
+    {
+      "id": "agenda_digitale",
+      "name": "Agenda Digitale - AI & Innovazione",
+      "type": "rss",
+      "url": "https://www.agendadigitale.eu/feed/",
+      "category": "italia-tech",
+      "priority": 8
+    },
+    {
+      "id": "politecnico_milano",
+      "name": "Politecnico di Milano - Notizie Ricerca",
+      "type": "rss",
+      "url": "https://www.polimi.it/feed/",
+      "category": "italia-research",
+      "priority": 6
+    },
+    {
+      "id": "italiatechweb",
+      "name": "ItaliaTechweb - Startup & Digital",
+      "type": "rss",
+      "url": "https://www.italiatechweb.it/feed/",
+      "category": "italia-startup",
+      "priority": 7
+    },
+    {
+      "id": "startup_italia",
+      "name": "StartupItalia - News",
+      "type": "rss",
+      "url": "https://startupitalia.eu/feed/",
+      "category": "italia-startup",
+      "priority": 8
+    },
+    {
+      "id": "pnrr_gov",
+      "name": "PNRR - Governo Italiano",
+      "type": "custom_scrape",
+      "url": "https://www.governo.it/it/articoli/piano-nazionale-ripresa-e-resilienza",
+      "category": "policy-incentivi",
+      "priority": 9,
+      "description": "PNRR updates - critical for Italian incentives"
+    },
+    {
+      "id": "mise_pnrr",
+      "name": "MISE - Incentivi Imprese",
+      "type": "custom_scrape",
+      "url": "https://www.mise.gov.it",
+      "category": "policy-incentivi",
+      "priority": 9
+    },
+    {
+      "id": "agenzia_entrate",
+      "name": "Agenzia delle Entrate - Agevolazioni",
+      "type": "custom_scrape",
+      "url": "https://www.agenziaentrate.gov.it",
+      "category": "policy-incentivi",
+      "priority": 8
+    },
+    {
+      "id": "inps_news",
+      "name": "INPS - Notizie e Comunicati",
+      "type": "rss",
+      "url": "https://www.inps.it/feed/",
+      "category": "policy-italia",
+      "priority": 6
+    },
+    {
+      "id": "forbes_it",
+      "name": "Forbes Italia - Business",
+      "type": "rss",
+      "url": "https://www.forbes.it/feed/",
+      "category": "business-media",
+      "priority": 7
+    },
+    {
+      "id": "ilsole24ore",
+      "name": "Il Sole 24 Ore - Economia",
+      "type": "rss",
+      "url": "https://www.ilsole24ore.com/feed/economiaelavoro.xml",
+      "category": "business-media",
+      "priority": 8
+    },
+    {
+      "id": "repubblica_economia",
+      "name": "Repubblica - Economia",
+      "type": "rss",
+      "url": "https://www.repubblica.it/feed/economia/index.xml",
+      "category": "business-media",
+      "priority": 7
+    },
+    {
+      "id": "corriere_economia",
+      "name": "Corriere della Sera - Economia",
+      "type": "rss",
+      "url": "https://www.corriere.it/rss/economia.xml",
+      "category": "business-media",
+      "priority": 7
+    },
+    {
+      "id": "immobiliare_it",
+      "name": "Immobiliare.it - Notizie Mercato",
+      "type": "rss",
+      "url": "https://www.immobiliare.it/feed/",
+      "category": "real-estate",
+      "priority": 8
+    },
+    {
+      "id": "genova_immobiliare",
+      "name": "GenoaImmobiliare - Aste Genova",
+      "type": "custom_scrape",
+      "url": "https://www.genovaimmobiliare.it",
+      "category": "aste-immobili",
+      "priority": 7
+    },
+    {
+      "id": "crunchbase",
+      "name": "Crunchbase - Funding News",
+      "type": "rss",
+      "url": "https://www.crunchbase.com/feed.rss",
+      "category": "venture-capital",
+      "priority": 7
+    },
+    {
+      "id": "angellist_europe",
+      "name": "AngelList - Europe Startups",
+      "type": "rss",
+      "url": "https://angel.co/feed/europe",
+      "category": "venture-capital",
+      "priority": 7
+    },
+    {
+      "id": "eu_ai_act",
+      "name": "EU AI Act - Official Updates",
+      "type": "custom_scrape",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/ai-act",
+      "category": "policy-regulation",
+      "priority": 6
+    },
+    {
+      "id": "huggingface",
+      "name": "Hugging Face - Models & Papers",
+      "type": "rss",
+      "url": "https://huggingface.co/feed.xml",
+      "category": "ai-tools",
+      "priority": 7
+    },
+    {
+      "id": "papers_with_code",
+      "name": "Papers with Code - Latest",
+      "type": "rss",
+      "url": "https://paperswithcode.com/latest",
+      "category": "research-papers",
+      "priority": 6
+    },
+    {
+      "id": "google_research",
+      "name": "Google Research Blog",
+      "type": "rss",
+      "url": "https://research.googleblog.com/feeds/posts/default",
+      "category": "ai-blog",
+      "priority": 8
+    },
+    {
+      "id": "meta_ai",
+      "name": "Meta AI Research Blog",
+      "type": "rss",
+      "url": "https://www.facebook.com/feed/ai",
+      "category": "ai-blog",
+      "priority": 8
+    },
+    {
+      "id": "youtube_two_min",
+      "name": "Two Minute Papers (RSS Proxy)",
+      "type": "rss",
+      "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCbfYPrSmv23LJavERApk7w",
+      "category": "video-content",
+      "priority": 6
+    },
+    {
+      "id": "ai_news_daily",
+      "name": "AI News Daily (Aggregator)",
+      "type": "rss",
+      "url": "https://www.ainews.io/feed/",
+      "category": "newsletter-curated",
+      "priority": 8
+    },
+    {
+      "id": "medium_ai",
+      "name": "Medium - AI & Automation",
+      "type": "rss",
+      "url": "https://medium.com/feed/tag/artificial-intelligence",
+      "category": "thought-leadership",
+      "priority": 6
+    },
+    {
+      "id": "substack_ai",
+      "name": "Substack - Top AI Writers",
+      "type": "rss",
+      "url": "https://substack.com/discover/ai",
+      "category": "newsletter-curated",
+      "priority": 7
+    },
+    {
+      "id": "hackernews_ai",
+      "name": "Hacker News - Search AI",
+      "type": "rss",
+      "url": "https://news.ycombinator.com/rss",
+      "category": "tech-community",
+      "priority": 8
+    },
+    {
+      "id": "businessinsider_ai",
+      "name": "Business Insider - AI & Tech",
+      "type": "rss",
+      "url": "https://feeds.businessinsider.com/feed",
+      "category": "business-media",
+      "priority": 7
+    },
+    {
+      "id": "theverge_ai",
+      "name": "The Verge - AI",
+      "type": "rss",
+      "url": "https://www.theverge.com/rss/index.xml",
+      "category": "tech-media",
+      "priority": 7
+    },
+    {
+      "id": "cnbc_tech",
+      "name": "CNBC - Tech & Startups",
+      "type": "rss",
+      "url": "https://feeds.cnbc.com/id/100001080-technology",
+      "category": "business-media",
+      "priority": 7
+    },
+    {
+      "id": "venice_ai",
+      "name": "Venice AI - Latest Models",
+      "type": "rss",
+      "url": "https://www.venice.ai/feed",
+      "category": "ai-tools",
+      "priority": 6
+    },
+    {
+      "id": "there_ai_for_that",
+      "name": "There's An AI For That - Directory",
+      "type": "rss",
+      "url": "https://www.thereisanaiforthat.com/feed/",
+      "category": "ai-tools",
+      "priority": 7
+    },
+    {
+      "id": "semantic_scholar",
+      "name": "Semantic Scholar - Top AI Papers",
+      "type": "rss",
+      "url": "https://semanticscholar.org/feed/recent",
+      "category": "research-papers",
+      "priority": 6
+    },
+    {
+      "id": "nist_ai",
+      "name": "NIST AI Risk Management",
+      "type": "custom_scrape",
+      "url": "https://www.nist.gov/itl/ai-risk-management-framework",
+      "category": "policy-regulation",
+      "priority": 6
+    },
+    {
+      "id": "ec_digital_europe",
+      "name": "EC - Digital Europe Programme",
+      "type": "custom_scrape",
+      "url": "https://digital-strategy.ec.europa.eu/en/policies/digital-europe-programme",
+      "category": "policy-incentivi",
+      "priority": 7
+    },
+    {
+      "id": "italian_trade_commission",
+      "name": "ICE - Agenzia per Promozione all'Estero",
+      "type": "rss",
+      "url": "https://www.ice.it/feed/",
+      "category": "italy-export",
+      "priority": 5
+    },
+    {
+      "id": "ansa_economia",
+      "name": "ANSA - Economia",
+      "type": "rss",
+      "url": "https://www.ansa.it/sito/ansait_economia.xml",
+      "category": "business-media",
+      "priority": 6
+    },
+    {
+      "id": "linkedin_pulse",
+      "name": "LinkedIn - AI & Tech (via Pulse)",
+      "type": "rss",
+      "url": "https://www.linkedin.com/pulse/feed/",
+      "category": "thought-leadership",
+      "priority": 6
+    },
+    {
+      "id": "ec_startup_europa",
+      "name": "European Startup Network",
+      "type": "rss",
+      "url": "https://www.europeanstartups.co/feed/",
+      "category": "venture-capital",
+      "priority": 6
+    },
+    {
+      "id": "blockchain_italia",
+      "name": "Blockchain Italia - News",
+      "type": "rss",
+      "url": "https://www.blockchainitalia.io/feed/",
+      "category": "tech-innovation",
+      "priority": 5
+    },
+    {
+      "id": "bnpl_fintech",
+      "name": "FinTech Italia - News",
+      "type": "rss",
+      "url": "https://www.fintech.it/feed/",
+      "category": "fintech",
+      "priority": 6
+    }
+  ],
+  "priority_rules": {
+    "fallimenti_it": {
+      "min_check_frequency": "daily",
+      "note": "Critical for Gialluko - judicial auction source"
+    },
+    "pnrr_gov": {
+      "min_check_frequency": "daily",
+      "note": "Policy changes affect incentives"
+    },
+    "anthropic_blog": {
+      "min_check_frequency": "daily",
+      "note": "Primary Claude updates"
+    }
+  },
+  "filters": {
+    "exclude_keywords": [
+      "clickbait",
+      "celebrity news",
+      "gossip",
+      "sports (unless relevant to business model)",
+      "generic SEO content"
+    ],
+    "include_keywords": [
+      "investment opportunity",
+      "startup funding",
+      "M&A",
+      "aste giudiziali",
+      "real estate auction",
+      "incentivi",
+      "PNRR",
+      "AI breakthrough",
+      "new tool launch",
+      "policy update",
+      "Europe regulation"
+    ]
+  }
+}

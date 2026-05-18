@@ -1,0 +1,16 @@
+{
+  "crons": [
+    {
+      "path": "/api/cron/scrape",
+      "schedule": "0 7 * * *",
+      "description": "Content Radar Scraper - Runs daily at 7:00 AM Rome time",
+      "timezone": "Europe/Rome"
+    },
+    {
+      "path": "/api/cron/digest",
+      "schedule": "5 7 * * *",
+      "description": "Content Radar Digest Generator - Runs daily at 7:05 AM Rome time (after scraper)",
+      "timezone": "Europe/Rome"
+    }
+  ]
+}
